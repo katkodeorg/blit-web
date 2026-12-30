@@ -32,10 +32,19 @@
 
   <title>blit</title>
   <link rel="manifest" href="manifest.json">
-  <script src="https://unpkg.com/sql.js@1.13.0/dist/sql-wasm.js"></script>
 </head>
 <body>
-  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@2.12.313/build/pdf.js" type="text/javascript"></script>
+  <!-- Shown while the app downloads; removed on Flutter's first frame. -->
+  <div id="boot" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:800 28px system-ui,sans-serif;color:#0f172a;background:#fff">
+    blit
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('boot');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@2.12.313/build/pdf.min.js" type="text/javascript"></script>
   <script type="text/javascript">
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.12.313/build/pdf.worker.min.js";
     pdfRenderOptions = {
